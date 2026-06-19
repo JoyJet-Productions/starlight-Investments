@@ -1,0 +1,2814 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0">
+    <title>StarLight Investments | Premium Real Estate Investment Platform</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Montserrat:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css">
+    <script src="https://js.stripe.com/v3/"></script>
+    <style>
+        /* ===== FINANCIAL INSTITUTION COLOR PALETTE ===== */
+        :root {
+            /* Primary Colors - Light Blue Theme */
+            --primary-blue: #1E88E5;       /* Professional Light Blue */
+            --secondary-blue: #1565C0;     /* Darker Blue */
+            --accent-green: #4CAF50;       /* Army Green Accent */
+            --accent-gold: #FFD700;        /* Gold for highlights */
+            
+            /* Neutral Colors */
+            --white: #FFFFFF;
+            --light-gray: #F5F7FA;
+            --medium-gray: #6C757D;
+            --dark-charcoal: #2C3E50;
+            
+            /* Status Colors */
+            --success-green: #28A745;
+            --warning-amber: #FF9800;
+            --danger-red: #DC3545;
+            --info-teal: #17A2B8;
+            
+            /* Gradients */
+            --gradient-primary: linear-gradient(135deg, var(--primary-blue) 0%, var(--secondary-blue) 100%);
+            --gradient-accent: linear-gradient(135deg, var(--accent-green) 0%, #388E3C 100%);
+            --gradient-light: linear-gradient(135deg, #E3F2FD 0%, #F5F7FA 100%);
+            
+            /* Shadows */
+            --shadow-sm: 0 2px 8px rgba(30, 136, 229, 0.1);
+            --shadow-md: 0 4px 16px rgba(30, 136, 229, 0.15);
+            --shadow-lg: 0 8px 32px rgba(30, 136, 229, 0.2);
+            --shadow-xl: 0 16px 48px rgba(30, 136, 229, 0.25);
+            
+            /* Border Radius */
+            --radius-sm: 6px;
+            --radius-md: 10px;
+            --radius-lg: 16px;
+            --radius-xl: 24px;
+            
+            /* Transitions */
+            --transition-fast: 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+            --transition-normal: 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            --transition-slow: 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+            
+            /* Container */
+            --container-width: 1400px;
+            --header-height: 80px;
+            --mobile-header-height: 70px;
+        }
+
+        /* ===== RESET & BASE STYLES ===== */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+            font-size: 16px;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            line-height: 1.6;
+            color: var(--dark-charcoal);
+            background-color: var(--light-gray);
+            overflow-x: hidden;
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
+        }
+
+        h1, h2, h3, h4, h5, h6 {
+            font-family: 'Montserrat', sans-serif;
+            font-weight: 700;
+            line-height: 1.2;
+            margin-bottom: 1rem;
+        }
+
+        p {
+            margin-bottom: 1rem;
+            color: var(--medium-gray);
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+            transition: var(--transition-normal);
+        }
+
+        ul, ol {
+            list-style: none;
+        }
+
+        img {
+            max-width: 100%;
+            height: auto;
+            display: block;
+        }
+
+        button, input, textarea, select {
+            font-family: inherit;
+            font-size: inherit;
+            border: none;
+            outline: none;
+            background: none;
+        }
+
+        button {
+            cursor: pointer;
+            transition: var(--transition-normal);
+        }
+
+        .container {
+            width: 100%;
+            max-width: var(--container-width);
+            margin: 0 auto;
+            padding: 0 1.5rem;
+        }
+
+        .section {
+            padding: 5rem 0;
+        }
+
+        .section-title {
+            text-align: center;
+            margin-bottom: 3rem;
+        }
+
+        .section-title h2 {
+            font-size: 2.5rem;
+            color: var(--dark-charcoal);
+            position: relative;
+            display: inline-block;
+            margin-bottom: 1rem;
+        }
+
+        .section-title h2::after {
+            content: '';
+            position: absolute;
+            bottom: -10px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 80px;
+            height: 4px;
+            background: var(--gradient-accent);
+            border-radius: 2px;
+        }
+
+        .section-title p {
+            font-size: 1.1rem;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        /* ===== BUTTONS ===== */
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.5rem;
+            padding: 0.875rem 2rem;
+            border-radius: var(--radius-md);
+            font-weight: 600;
+            font-size: 1rem;
+            transition: var(--transition-normal);
+            border: 2px solid transparent;
+        }
+
+        .btn-primary {
+            background: var(--gradient-primary);
+            color: var(--white);
+            box-shadow: var(--shadow-md);
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: var(--shadow-lg);
+        }
+
+        .btn-secondary {
+            background: transparent;
+            color: var(--primary-blue);
+            border-color: var(--primary-blue);
+        }
+
+        .btn-secondary:hover {
+            background: var(--primary-blue);
+            color: var(--white);
+        }
+
+        .btn-accent {
+            background: var(--gradient-accent);
+            color: var(--white);
+            box-shadow: var(--shadow-md);
+        }
+
+        .btn-accent:hover {
+            transform: translateY(-2px);
+            box-shadow: var(--shadow-lg);
+        }
+
+        .btn-outline {
+            background: transparent;
+            color: var(--accent-green);
+            border-color: var(--accent-green);
+        }
+
+        .btn-outline:hover {
+            background: var(--accent-green);
+            color: var(--white);
+        }
+
+        /* ===== ENHANCED HEADER & NAVIGATION ===== */
+        .header {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: var(--header-height);
+            background: var(--white);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            border-bottom: 1px solid rgba(30, 136, 229, 0.1);
+            z-index: 1000;
+            transition: var(--transition-normal);
+            box-shadow: var(--shadow-sm);
+        }
+
+        .header.scrolled {
+            height: 70px;
+            box-shadow: var(--shadow-md);
+        }
+
+        .header-container {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            height: 100%;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            font-size: 1.5rem;
+            font-weight: 800;
+            color: var(--primary-blue);
+        }
+
+        .logo-icon {
+            color: var(--accent-green);
+            font-size: 1.75rem;
+        }
+
+        .nav {
+            display: flex;
+            align-items: center;
+            gap: 2rem;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 2rem;
+        }
+
+        .nav-link {
+            font-weight: 600;
+            color: var(--dark-charcoal);
+            position: relative;
+            padding: 0.5rem 0;
+            font-size: 1rem;
+            transition: var(--transition-normal);
+        }
+
+        .nav-link::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 0;
+            height: 3px;
+            background: var(--gradient-accent);
+            transition: var(--transition-normal);
+        }
+
+        .nav-link:hover::after,
+        .nav-link.active::after {
+            width: 100%;
+        }
+
+        .nav-link:hover,
+        .nav-link.active {
+            color: var(--primary-blue);
+        }
+
+        .nav-actions {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .contact-info {
+            display: flex;
+            align-items: center;
+            gap: 1.5rem;
+        }
+
+        .contact-item {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            color: var(--medium-gray);
+            font-size: 0.9rem;
+        }
+
+        .contact-item i {
+            color: var(--accent-green);
+        }
+
+        .contact-item a {
+            color: var(--primary-blue);
+            font-weight: 500;
+        }
+
+        .contact-item a:hover {
+            color: var(--accent-green);
+        }
+
+        .mobile-menu-btn {
+            display: none;
+            flex-direction: column;
+            gap: 4px;
+            width: 30px;
+            height: 30px;
+            background: none;
+            padding: 0;
+        }
+
+        .mobile-menu-btn span {
+            width: 100%;
+            height: 3px;
+            background: var(--primary-blue);
+            transition: var(--transition-normal);
+            border-radius: 2px;
+        }
+
+        .mobile-menu-btn.active span:nth-child(1) {
+            transform: rotate(45deg) translate(6px, 6px);
+        }
+
+        .mobile-menu-btn.active span:nth-child(2) {
+            opacity: 0;
+        }
+
+        .mobile-menu-btn.active span:nth-child(3) {
+            transform: rotate(-45deg) translate(6px, -6px);
+        }
+
+        /* ===== MOBILE NAVIGATION ===== */
+        .mobile-nav {
+            position: fixed;
+            top: var(--header-height);
+            left: 0;
+            width: 100%;
+            height: calc(100vh - var(--header-height));
+            background: var(--white);
+            padding: 2rem;
+            transform: translateX(100%);
+            transition: transform 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            z-index: 999;
+            overflow-y: auto;
+            box-shadow: var(--shadow-lg);
+        }
+
+        .mobile-nav.active {
+            transform: translateX(0);
+        }
+
+        .mobile-nav-links {
+            display: flex;
+            flex-direction: column;
+            gap: 1.5rem;
+            margin-bottom: 2rem;
+        }
+
+        .mobile-nav-link {
+            font-size: 1.25rem;
+            font-weight: 600;
+            color: var(--dark-charcoal);
+            padding: 1rem 0;
+            border-bottom: 1px solid rgba(30, 136, 229, 0.1);
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .mobile-nav-link i {
+            color: var(--accent-green);
+            width: 24px;
+        }
+
+        .mobile-nav-link.active {
+            color: var(--primary-blue);
+        }
+
+        .mobile-contact-info {
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+            margin-bottom: 2rem;
+            padding: 1.5rem;
+            background: var(--light-gray);
+            border-radius: var(--radius-md);
+        }
+
+        .mobile-contact-item {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            color: var(--medium-gray);
+        }
+
+        .mobile-contact-item i {
+            color: var(--accent-green);
+            width: 20px;
+        }
+
+        .mobile-contact-item a {
+            color: var(--primary-blue);
+            font-weight: 500;
+        }
+
+        .mobile-nav-actions {
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+            padding-top: 2rem;
+            border-top: 1px solid rgba(30, 136, 229, 0.1);
+        }
+
+        /* ===== HERO SECTION ===== */
+        .hero {
+            padding: calc(var(--header-height) + 4rem) 0 6rem;
+            background: var(--gradient-light);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 1000"><path fill="%231E88E505" d="M0,0L1000,0L1000,1000L0,1000Z"/></svg>');
+            opacity: 0.5;
+        }
+
+        .hero-container {
+            position: relative;
+            z-index: 1;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 4rem;
+            align-items: center;
+        }
+
+        .hero-content h1 {
+            font-size: 3.5rem;
+            margin-bottom: 1.5rem;
+            color: var(--dark-charcoal);
+            line-height: 1.1;
+        }
+
+        .hero-content p {
+            font-size: 1.25rem;
+            margin-bottom: 2rem;
+            color: var(--medium-gray);
+            max-width: 500px;
+        }
+
+        .hero-actions {
+            display: flex;
+            gap: 1rem;
+            flex-wrap: wrap;
+            margin-bottom: 3rem;
+        }
+
+        .hero-stats {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 1.5rem;
+            margin-top: 3rem;
+        }
+
+        .hero-stat {
+            background: var(--white);
+            padding: 1.5rem;
+            border-radius: var(--radius-lg);
+            box-shadow: var(--shadow-sm);
+            border: 1px solid rgba(30, 136, 229, 0.1);
+            transition: var(--transition-normal);
+        }
+
+        .hero-stat:hover {
+            transform: translateY(-5px);
+            box-shadow: var(--shadow-md);
+        }
+
+        .hero-stat-value {
+            font-size: 2rem;
+            font-weight: 800;
+            color: var(--primary-blue);
+            margin-bottom: 0.25rem;
+        }
+
+        .hero-stat-label {
+            font-size: 0.875rem;
+            color: var(--medium-gray);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .hero-visual {
+            position: relative;
+        }
+
+        .hero-visual-inner {
+            position: relative;
+            border-radius: var(--radius-xl);
+            overflow: hidden;
+            box-shadow: var(--shadow-xl);
+            border: 2px solid rgba(76, 175, 80, 0.2);
+        }
+
+        .hero-visual-inner::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: linear-gradient(45deg, rgba(30, 136, 229, 0.2), rgba(76, 175, 80, 0.1));
+            z-index: 1;
+        }
+
+        /* ===== ABOUT SECTION ===== */
+        .about {
+            background: var(--white);
+            padding: 6rem 0;
+        }
+
+        .about-container {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 4rem;
+            align-items: center;
+        }
+
+        .about-content h2 {
+            font-size: 2.5rem;
+            color: var(--dark-charcoal);
+            margin-bottom: 1.5rem;
+        }
+
+        .about-content p {
+            font-size: 1.125rem;
+            line-height: 1.8;
+            margin-bottom: 2rem;
+            color: var(--medium-gray);
+        }
+
+        .about-features {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 1.5rem;
+            margin-top: 2rem;
+        }
+
+        .about-feature {
+            display: flex;
+            align-items: flex-start;
+            gap: 1rem;
+        }
+
+        .about-feature i {
+            color: var(--accent-green);
+            font-size: 1.5rem;
+            margin-top: 0.25rem;
+        }
+
+        .about-feature h4 {
+            font-size: 1.125rem;
+            color: var(--dark-charcoal);
+            margin-bottom: 0.5rem;
+        }
+
+        .about-image {
+            position: relative;
+            border-radius: var(--radius-xl);
+            overflow: hidden;
+            box-shadow: var(--shadow-lg);
+        }
+
+        .about-image::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: linear-gradient(45deg, rgba(30, 136, 229, 0.1), rgba(76, 175, 80, 0.05));
+            z-index: 1;
+        }
+
+        /* ===== INVESTMENT PLANS ===== */
+        .plans {
+            background: var(--light-gray);
+        }
+
+        .plans-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+        }
+
+        .plan-card {
+            background: var(--white);
+            border-radius: var(--radius-lg);
+            overflow: hidden;
+            box-shadow: var(--shadow-md);
+            transition: var(--transition-normal);
+            position: relative;
+        }
+
+        .plan-card:hover {
+            transform: translateY(-10px);
+            box-shadow: var(--shadow-xl);
+        }
+
+        .plan-card.featured {
+            border: 2px solid var(--accent-green);
+            transform: scale(1.05);
+        }
+
+        .plan-card.featured::before {
+            content: 'RECOMMENDED';
+            position: absolute;
+            top: 20px;
+            right: -35px;
+            background: var(--gradient-accent);
+            color: var(--white);
+            padding: 0.5rem 3rem;
+            font-size: 0.75rem;
+            font-weight: 700;
+            transform: rotate(45deg);
+            letter-spacing: 1px;
+            z-index: 1;
+        }
+
+        .plan-header {
+            padding: 2.5rem;
+            background: var(--gradient-primary);
+            color: var(--white);
+            text-align: center;
+            position: relative;
+        }
+
+        .plan-header h3 {
+            font-size: 1.5rem;
+            margin-bottom: 0.5rem;
+            color: var(--white);
+        }
+
+        .plan-price {
+            font-size: 3rem;
+            font-weight: 800;
+            margin-bottom: 0.25rem;
+        }
+
+        .plan-period {
+            opacity: 0.9;
+            font-size: 0.875rem;
+        }
+
+        .plan-features {
+            padding: 2rem;
+        }
+
+        .plan-features ul {
+            margin-bottom: 2rem;
+        }
+
+        .plan-features li {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            padding: 0.75rem 0;
+            border-bottom: 1px solid rgba(30, 136, 229, 0.1);
+        }
+
+        .plan-features li i {
+            color: var(--accent-green);
+        }
+
+        /* ===== PAYMENT METHODS ===== */
+        .payment-methods {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 2rem;
+            max-width: 900px;
+            margin: 0 auto;
+        }
+
+        .payment-method {
+            text-align: center;
+            padding: 2rem;
+            border: 2px solid rgba(30, 136, 229, 0.1);
+            border-radius: var(--radius-lg);
+            transition: var(--transition-normal);
+            background: var(--white);
+        }
+
+        .payment-method:hover {
+            border-color: var(--accent-green);
+            transform: translateY(-5px);
+            box-shadow: var(--shadow-md);
+        }
+
+        .payment-method i {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+        }
+
+        .payment-method.stripe i { color: #6772e5; }
+        .payment-method.bank i { color: var(--primary-blue); }
+        .payment-method.crypto i { color: #f7931a; }
+        .payment-method.gift i { color: var(--accent-green); }
+
+        .payment-method h4 {
+            font-size: 1.25rem;
+            margin-bottom: 0.5rem;
+        }
+
+        /* ===== UPLOAD PROOF ===== */
+        .upload-proof {
+            background: var(--white);
+        }
+
+        .upload-container {
+            max-width: 600px;
+            margin: 0 auto;
+            background: var(--light-gray);
+            border-radius: var(--radius-xl);
+            padding: 3rem;
+            box-shadow: var(--shadow-md);
+        }
+
+        .upload-area {
+            border: 3px dashed rgba(30, 136, 229, 0.3);
+            border-radius: var(--radius-lg);
+            padding: 3rem 2rem;
+            text-align: center;
+            cursor: pointer;
+            transition: var(--transition-normal);
+            margin-bottom: 2rem;
+            background: var(--white);
+        }
+
+        .upload-area:hover {
+            border-color: var(--accent-green);
+            background: rgba(76, 175, 80, 0.05);
+        }
+
+        .upload-area i {
+            font-size: 3rem;
+            color: var(--accent-green);
+            margin-bottom: 1.5rem;
+        }
+
+        .upload-preview {
+            display: none;
+            margin-top: 2rem;
+            text-align: center;
+        }
+
+        .upload-preview img {
+            max-width: 200px;
+            margin: 0 auto 1rem;
+            border-radius: var(--radius-md);
+            box-shadow: var(--shadow-md);
+        }
+
+        /* ===== DASHBOARD PREVIEW ===== */
+        .dashboard-preview {
+            background: var(--gradient-primary);
+            color: var(--white);
+        }
+
+        .dashboard-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+        }
+
+        .dashboard-card {
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: var(--radius-lg);
+            padding: 2rem;
+            border-left: 4px solid var(--accent-green);
+            transition: var(--transition-normal);
+        }
+
+        .dashboard-card:hover {
+            background: rgba(255, 255, 255, 0.15);
+            transform: translateY(-5px);
+        }
+
+        .dashboard-card h4 {
+            color: var(--white);
+            margin-bottom: 1rem;
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+        }
+
+        /* ===== FOOTER ===== */
+        .footer {
+            background: var(--dark-charcoal);
+            color: var(--white);
+            padding: 5rem 0 2rem;
+        }
+
+        .footer-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 3rem;
+            margin-bottom: 3rem;
+        }
+
+        .footer-column h4 {
+            color: var(--accent-green);
+            margin-bottom: 1.5rem;
+            font-size: 1.25rem;
+            position: relative;
+            padding-bottom: 0.75rem;
+        }
+
+        .footer-column h4::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 40px;
+            height: 3px;
+            background: var(--accent-green);
+        }
+
+        .footer-links li {
+            margin-bottom: 0.75rem;
+        }
+
+        .footer-links a {
+            color: rgba(255, 255, 255, 0.8);
+            transition: var(--transition-normal);
+        }
+
+        .footer-links a:hover {
+            color: var(--accent-green);
+            padding-left: 5px;
+        }
+
+        .social-links {
+            display: flex;
+            gap: 1rem;
+            margin-top: 1.5rem;
+        }
+
+        .social-link {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 40px;
+            height: 40px;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 50%;
+            color: var(--white);
+            transition: var(--transition-normal);
+        }
+
+        .social-link:hover {
+            background: var(--accent-green);
+            transform: translateY(-3px);
+        }
+
+        .copyright {
+            text-align: center;
+            padding-top: 2rem;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            color: rgba(255, 255, 255, 0.6);
+            font-size: 0.875rem;
+        }
+
+        /* ===== MODALS ===== */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.8);
+            backdrop-filter: blur(5px);
+            z-index: 2000;
+            align-items: center;
+            justify-content: center;
+            padding: 1rem;
+        }
+
+        .modal-content {
+            background: var(--white);
+            border-radius: var(--radius-xl);
+            width: 100%;
+            max-width: 500px;
+            max-height: 90vh;
+            overflow-y: auto;
+            position: relative;
+            animation: modalSlideIn 0.3s ease-out;
+        }
+
+        @keyframes modalSlideIn {
+            from {
+                transform: translateY(-50px);
+                opacity: 0;
+            }
+            to {
+                transform: translateY(0);
+                opacity: 1;
+            }
+        }
+
+        .modal-header {
+            padding: 2rem 2rem 1rem;
+            border-bottom: 1px solid rgba(30, 136, 229, 0.1);
+        }
+
+        .modal-body {
+            padding: 2rem;
+        }
+
+        .close-modal {
+            position: absolute;
+            top: 1rem;
+            right: 1rem;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background: var(--light-gray);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.25rem;
+            transition: var(--transition-normal);
+        }
+
+        .close-modal:hover {
+            background: var(--danger-red);
+            color: var(--white);
+        }
+
+        /* ===== AUTH MODAL ===== */
+        .auth-tabs {
+            display: flex;
+            gap: 1rem;
+            margin-bottom: 2rem;
+            border-bottom: 2px solid var(--light-gray);
+        }
+
+        .auth-tab {
+            flex: 1;
+            padding: 1rem;
+            text-align: center;
+            font-weight: 600;
+            color: var(--medium-gray);
+            cursor: pointer;
+            transition: var(--transition-normal);
+            border-bottom: 3px solid transparent;
+        }
+
+        .auth-tab.active {
+            color: var(--primary-blue);
+            border-bottom-color: var(--primary-blue);
+        }
+
+        .auth-form {
+            display: none;
+        }
+
+        .auth-form.active {
+            display: block;
+        }
+
+        /* ===== RESPONSIVE DESIGN ===== */
+        @media (max-width: 1200px) {
+            .hero-content h1 {
+                font-size: 3rem;
+            }
+            
+            .hero-container {
+                gap: 3rem;
+            }
+        }
+
+        @media (max-width: 992px) {
+            :root {
+                --header-height: 70px;
+            }
+
+            .hero-container {
+                grid-template-columns: 1fr;
+                gap: 3rem;
+                text-align: center;
+            }
+
+            .hero-content h1 {
+                font-size: 2.5rem;
+            }
+
+            .hero-actions {
+                justify-content: center;
+            }
+
+            .hero-stats {
+                max-width: 500px;
+                margin: 3rem auto 0;
+            }
+
+            .about-container {
+                grid-template-columns: 1fr;
+                gap: 3rem;
+                text-align: center;
+            }
+
+            .about-features {
+                grid-template-columns: 1fr;
+                max-width: 400px;
+                margin: 2rem auto 0;
+            }
+
+            .nav {
+                display: none;
+            }
+
+            .mobile-menu-btn {
+                display: flex;
+            }
+
+            .contact-info {
+                display: none;
+            }
+
+            .plan-card.featured {
+                transform: none;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .hero-content h1 {
+                font-size: 2rem;
+            }
+
+            .hero-content p {
+                font-size: 1.125rem;
+            }
+
+            .hero-stats {
+                grid-template-columns: 1fr;
+            }
+
+            .btn {
+                padding: 0.75rem 1.5rem;
+                font-size: 0.875rem;
+            }
+
+            .section-title h2 {
+                font-size: 2rem;
+            }
+
+            .plans-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .payment-methods {
+                grid-template-columns: 1fr;
+            }
+
+            .modal-content {
+                margin: 1rem;
+            }
+        }
+
+        @media (max-width: 576px) {
+            .hero {
+                padding: calc(var(--header-height) + 2rem) 0 4rem;
+            }
+
+            .hero-content h1 {
+                font-size: 1.75rem;
+            }
+
+            .hero-actions {
+                flex-direction: column;
+                width: 100%;
+            }
+
+            .hero-actions .btn {
+                width: 100%;
+            }
+
+            .section-title h2 {
+                font-size: 1.75rem;
+            }
+
+            .container {
+                padding: 0 1rem;
+            }
+
+            .plan-price {
+                font-size: 2.5rem;
+            }
+        }
+
+        /* ===== UTILITY CLASSES ===== */
+        .text-center { text-align: center; }
+        .text-left { text-align: left; }
+        .text-right { text-align: right; }
+        .mt-1 { margin-top: 0.5rem; }
+        .mt-2 { margin-top: 1rem; }
+        .mt-3 { margin-top: 1.5rem; }
+        .mt-4 { margin-top: 2rem; }
+        .mb-1 { margin-bottom: 0.5rem; }
+        .mb-2 { margin-bottom: 1rem; }
+        .mb-3 { margin-bottom: 1.5rem; }
+        .mb-4 { margin-bottom: 2rem; }
+        .d-none { display: none !important; }
+        .d-flex { display: flex !important; }
+        .d-block { display: block !important; }
+        .w-100 { width: 100% !important; }
+        .animate-fade-in { animation: fadeIn 0.8s ease-out; }
+        .animate-slide-up { animation: slideUp 0.6s ease-out; }
+        .animate-slide-left { animation: slideLeft 0.6s ease-out; }
+        .animate-slide-right { animation: slideRight 0.6s ease-out; }
+
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        @keyframes slideUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes slideLeft {
+            from {
+                opacity: 0;
+                transform: translateX(-30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+
+        @keyframes slideRight {
+            from {
+                opacity: 0;
+                transform: translateX(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+
+        /* ===== FORM STYLES ===== */
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+
+        .form-label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-weight: 600;
+            color: var(--dark-charcoal);
+        }
+
+        .form-control {
+            width: 100%;
+            padding: 0.875rem 1rem;
+            border: 1px solid rgba(30, 136, 229, 0.2);
+            border-radius: var(--radius-md);
+            background: var(--white);
+            color: var(--dark-charcoal);
+            font-size: 1rem;
+            transition: var(--transition-normal);
+        }
+
+        .form-control:focus {
+            border-color: var(--primary-blue);
+            box-shadow: 0 0 0 3px rgba(30, 136, 229, 0.1);
+            outline: none;
+        }
+
+        .form-check {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            margin-bottom: 1rem;
+        }
+
+        .form-check input[type="checkbox"] {
+            width: 18px;
+            height: 18px;
+            accent-color: var(--accent-green);
+        }
+
+        .form-check label {
+            color: var(--medium-gray);
+            font-size: 0.875rem;
+        }
+
+        /* ===== TOAST NOTIFICATIONS ===== */
+        .toast-container {
+            position: fixed;
+            top: 1rem;
+            right: 1rem;
+            z-index: 3000;
+        }
+
+        .toast {
+            background: var(--white);
+            border-radius: var(--radius-md);
+            padding: 1rem 1.5rem;
+            margin-bottom: 0.5rem;
+            box-shadow: var(--shadow-lg);
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            animation: toastSlideIn 0.3s ease-out;
+            max-width: 350px;
+            border-left: 4px solid;
+        }
+
+        @keyframes toastSlideIn {
+            from {
+                transform: translateX(100%);
+                opacity: 0;
+            }
+            to {
+                transform: translateX(0);
+                opacity: 1;
+            }
+        }
+
+        .toast.success {
+            border-left-color: var(--success-green);
+        }
+
+        .toast.error {
+            border-left-color: var(--danger-red);
+        }
+
+        .toast.warning {
+            border-left-color: var(--warning-amber);
+        }
+
+        .toast.info {
+            border-left-color: var(--info-teal);
+        }
+
+        .toast-icon {
+            font-size: 1.25rem;
+        }
+
+        .toast.success .toast-icon {
+            color: var(--success-green);
+        }
+
+        .toast.error .toast-icon {
+            color: var(--danger-red);
+        }
+
+        .toast.warning .toast-icon {
+            color: var(--warning-amber);
+        }
+
+        .toast.info .toast-icon {
+            color: var(--info-teal);
+        }
+
+        .toast-close {
+            margin-left: auto;
+            background: none;
+            color: var(--medium-gray);
+            font-size: 1.25rem;
+            padding: 0;
+            width: 24px;
+            height: 24px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        /* ===== DASHBOARD STYLES ===== */
+        .dashboard-section {
+            display: none;
+        }
+
+        .dashboard-section.active {
+            display: block;
+        }
+
+        .dashboard-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 2rem;
+            padding-bottom: 1rem;
+            border-bottom: 2px solid rgba(30, 136, 229, 0.1);
+        }
+
+        .dashboard-stats {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1.5rem;
+            margin-bottom: 2rem;
+        }
+
+        .dashboard-stat {
+            background: var(--white);
+            padding: 1.5rem;
+            border-radius: var(--radius-lg);
+            box-shadow: var(--shadow-sm);
+            text-align: center;
+        }
+
+        .dashboard-stat-value {
+            font-size: 2rem;
+            font-weight: 800;
+            color: var(--primary-blue);
+            margin-bottom: 0.5rem;
+        }
+
+        .dashboard-stat-label {
+            color: var(--medium-gray);
+            font-size: 0.875rem;
+        }
+
+        .dashboard-table {
+            width: 100%;
+            border-collapse: collapse;
+            background: var(--white);
+            border-radius: var(--radius-lg);
+            overflow: hidden;
+            box-shadow: var(--shadow-sm);
+        }
+
+        .dashboard-table th,
+        .dashboard-table td {
+            padding: 1rem;
+            text-align: left;
+            border-bottom: 1px solid rgba(30, 136, 229, 0.1);
+        }
+
+        .dashboard-table th {
+            background: var(--light-gray);
+            font-weight: 600;
+            color: var(--dark-charcoal);
+        }
+
+        .dashboard-table tr:hover {
+            background: rgba(30, 136, 229, 0.05);
+        }
+    </style>
+</head>
+<body>
+    <!-- Toast Container -->
+    <div class="toast-container" id="toastContainer"></div>
+
+    <!-- Header -->
+    <header class="header" id="header">
+        <div class="container header-container">
+            <a href="#home" class="logo">
+                <i class="fas fa-building logo-icon"></i>
+                <span>StarLight Investments</span>
+            </a>
+
+            <!-- Desktop Navigation -->
+            <nav class="nav">
+                <ul class="nav-links">
+                    <li><a href="#home" class="nav-link active">Home</a></li>
+                    <li><a href="#about" class="nav-link">About Us</a></li>
+                    <li><a href="#plans" class="nav-link">Investment Plans</a></li>
+                    <li><a href="#dashboard" class="nav-link">Dashboard</a></li>
+                    <li><a href="#contact" class="nav-link">Contact</a></li>
+                </ul>
+                <div class="nav-actions">
+                    <div class="contact-info">
+                        <div class="contact-item">
+                            <i class="fas fa-phone"></i>
+                            <a href="tel:+19295674489">+1 (929) 567-4489</a>
+                        </div>
+                        <div class="contact-item">
+                            <i class="fab fa-telegram"></i>
+                            <a href="https://t.me/StarLightInvestmentsLLC" target="_blank">Telegram</a>
+                        </div>
+                    </div>
+                    <button class="btn btn-accent" id="investNowBtn">
+                        <i class="fas fa-chart-line"></i> Invest Now
+                    </button>
+                </div>
+            </nav>
+
+            <!-- Mobile Menu Button -->
+            <button class="mobile-menu-btn" id="mobileMenuBtn">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+        </div>
+
+        <!-- Mobile Navigation -->
+        <div class="mobile-nav" id="mobileNav">
+            <ul class="mobile-nav-links">
+                <li><a href="#home" class="mobile-nav-link active">
+                    <i class="fas fa-home"></i> Home
+                </a></li>
+                <li><a href="#about" class="mobile-nav-link">
+                    <i class="fas fa-info-circle"></i> About Us
+                </a></li>
+                <li><a href="#plans" class="mobile-nav-link">
+                    <i class="fas fa-wallet"></i> Investment Plans
+                </a></li>
+                <li><a href="#dashboard" class="mobile-nav-link">
+                    <i class="fas fa-tachometer-alt"></i> Dashboard
+                </a></li>
+                <li><a href="#contact" class="mobile-nav-link">
+                    <i class="fas fa-phone-alt"></i> Contact
+                </a></li>
+            </ul>
+            
+            <div class="mobile-contact-info">
+                <div class="mobile-contact-item">
+                    <i class="fas fa-phone"></i>
+                    <a href="tel:+19295674489">+1 (929) 567-4489</a>
+                </div>
+                <div class="mobile-contact-item">
+                    <i class="fab fa-telegram"></i>
+                    <a href="https://t.me/StarLightInvestmentsLLC" target="_blank">Telegram Channel</a>
+                </div>
+                <div class="mobile-contact-item">
+                    <i class="fas fa-envelope"></i>
+                    <a href="mailto:starlightinvestmentsmanagement@gmail.com">Email Us</a>
+                </div>
+            </div>
+            
+            <div class="mobile-nav-actions">
+                <button class="btn btn-accent w-100" id="mobileInvestBtn">
+                    <i class="fas fa-chart-line"></i> Invest Now
+                </button>
+                <button class="btn btn-secondary w-100" id="mobileLoginBtn">
+                    <i class="fas fa-user-circle"></i> Sign In
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero" id="home">
+        <div class="container hero-container">
+            <div class="hero-content animate-slide-left">
+                <h1>Premium Real Estate Investment Platform</h1>
+                <p>With over 29 years of financial institution experience, StarLight Investments offers sophisticated investors access to premium real estate opportunities across North America.</p>
+                <div class="hero-actions">
+                    <a href="#plans" class="btn btn-accent">
+                        <i class="fas fa-chart-line"></i> Start Investing
+                    </a>
+                    <a href="#about" class="btn btn-secondary">
+                        <i class="fas fa-play-circle"></i> Learn More
+                    </a>
+                </div>
+                <div class="hero-stats">
+                    <div class="hero-stat">
+                        <div class="hero-stat-value">29+</div>
+                        <div class="hero-stat-label">Years Experience</div>
+                    </div>
+                    <div class="hero-stat">
+                        <div class="hero-stat-value">$2.3B+</div>
+                        <div class="hero-stat-label">Assets Under Management</div>
+                    </div>
+                    <div class="hero-stat">
+                        <div class="hero-stat-value">2,500+</div>
+                        <div class="hero-stat-label">Properties Acquired</div>
+                    </div>
+                    <div class="hero-stat">
+                        <div class="hero-stat-value">14.7%</div>
+                        <div class="hero-stat-label">Avg Annual Return</div>
+                    </div>
+                </div>
+            </div>
+            <div class="hero-visual animate-slide-right">
+                <div class="hero-visual-inner">
+                    <!-- This would be an actual image in production -->
+                    <div style="height: 400px; background: linear-gradient(45deg, var(--primary-blue), var(--accent-green)); display: flex; align-items: center; justify-content: center; color: white; font-size: 1.5rem; font-weight: 600;">
+                        <div style="text-align: center; padding: 2rem;">
+                            <i class="fas fa-shield-alt" style="font-size: 4rem; margin-bottom: 1rem; color: var(--accent-gold);"></i>
+                            <div>Financial Institution Grade Security</div>
+                            <div style="background: rgba(255,255,255,0.2); padding: 0.5rem 1rem; border-radius: var(--radius-md); margin-top: 1rem;">
+                                Trusted by 5,000+ Investors
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section class="about section" id="about">
+        <div class="container about-container">
+            <div class="about-content animate-slide-left">
+                <h2>About StarLight Investments</h2>
+                <p>Founded in 1994, StarLight Investments has established itself as a premier real estate investment and asset management firm with a proven track record spanning over 29 years. Our expertise spans across North American markets, providing sophisticated investors with access to carefully curated real estate opportunities.</p>
+                
+                <p>We specialize in three distinct investment strategies designed to cater to varying risk profiles and investment horizons. Our team of seasoned professionals leverages deep market knowledge, rigorous due diligence, and innovative asset management techniques to deliver consistent, risk-adjusted returns.</p>
+                
+                <div class="about-features">
+                    <div class="about-feature">
+                        <i class="fas fa-check-circle"></i>
+                        <div>
+                            <h4>29+ Years Experience</h4>
+                            <p>Proven track record across market cycles</p>
+                        </div>
+                    </div>
+                    <div class="about-feature">
+                        <i class="fas fa-check-circle"></i>
+                        <div>
+                            <h4>$2.3B+ AUM</h4>
+                            <p>Significant assets under management</p>
+                        </div>
+                    </div>
+                    <div class="about-feature">
+                        <i class="fas fa-check-circle"></i>
+                        <div>
+                            <h4>2,500+ Properties</h4>
+                            <p>Extensive portfolio across North America</p>
+                        </div>
+                    </div>
+                    <div class="about-feature">
+                        <i class="fas fa-check-circle"></i>
+                        <div>
+                            <h4>14.7% Average Return</h4>
+                            <p>Consistent performance delivery</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="hero-actions mt-4">
+                    <a href="#contact" class="btn btn-primary">
+                        <i class="fas fa-phone-alt"></i> Contact Us
+                    </a>
+                    <a href="#plans" class="btn btn-outline">
+                        <i class="fas fa-file-alt"></i> View Investment Plans
+                    </a>
+                </div>
+            </div>
+            <div class="about-image animate-slide-right">
+                <!-- This would be an actual image in production -->
+                <div style="height: 500px; background: linear-gradient(45deg, var(--secondary-blue), var(--accent-green));"></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Investment Plans Section -->
+    <section class="plans section" id="plans">
+        <div class="container">
+            <div class="section-title">
+                <h2>Investment Plans</h2>
+                <p>Choose from our flexible investment plans tailored to your financial goals</p>
+            </div>
+            
+            <div class="plans-grid">
+                <!-- Entry Level Plans -->
+                <div class="plan-card animate-fade-in">
+                    <div class="plan-header">
+                        <h3>Starter Plan</h3>
+                        <div class="plan-price">$1,000</div>
+                        <div class="plan-period">Minimum Investment</div>
+                    </div>
+                    <div class="plan-features">
+                        <ul>
+                            <li><i class="fas fa-check"></i> Access to Core Properties</li>
+                            <li><i class="fas fa-check"></i> Quarterly Performance Reports</li>
+                            <li><i class="fas fa-check"></i> Basic Investor Dashboard</li>
+                            <li><i class="fas fa-check"></i> Email Support</li>
+                            <li><i class="fas fa-check"></i> 8-10% Expected Returns</li>
+                            <li><i class="fas fa-check"></i> $1,000 - $2,000 Range</li>
+                        </ul>
+                        <button class="btn btn-primary w-100 invest-btn" data-plan="starter" data-amount="1000">Invest Now</button>
+                    </div>
+                </div>
+
+                <div class="plan-card animate-fade-in" style="animation-delay: 0.1s;">
+                    <div class="plan-header">
+                        <h3>Basic Plan</h3>
+                        <div class="plan-price">$2,000</div>
+                        <div class="plan-period">Minimum Investment</div>
+                    </div>
+                    <div class="plan-features">
+                        <ul>
+                            <li><i class="fas fa-check"></i> Access to Core Properties</li>
+                            <li><i class="fas fa-check"></i> Quarterly Performance Reports</li>
+                            <li><i class="fas fa-check"></i> Enhanced Investor Dashboard</li>
+                            <li><i class="fas fa-check"></i> Email & Chat Support</li>
+                            <li><i class="fas fa-check"></i> 8-10% Expected Returns</li>
+                            <li><i class="fas fa-check"></i> $2,000 - $5,000 Range</li>
+                        </ul>
+                        <button class="btn btn-primary w-100 invest-btn" data-plan="basic" data-amount="2000">Invest Now</button>
+                    </div>
+                </div>
+
+                <div class="plan-card featured animate-fade-in" style="animation-delay: 0.2s;">
+                    <div class="plan-header">
+                        <h3>Standard Plan</h3>
+                        <div class="plan-price">$5,000</div>
+                        <div class="plan-period">Minimum Investment</div>
+                    </div>
+                    <div class="plan-features">
+                        <ul>
+                            <li><i class="fas fa-check"></i> Access to Core & Core Plus</li>
+                            <li><i class="fas fa-check"></i> Monthly Performance Reports</li>
+                            <li><i class="fas fa-check"></i> Advanced Investor Dashboard</li>
+                            <li><i class="fas fa-check"></i> Priority Email Support</li>
+                            <li><i class="fas fa-check"></i> 9-11% Expected Returns</li>
+                            <li><i class="fas fa-check"></i> $5,000 - $10,000 Range</li>
+                        </ul>
+                        <button class="btn btn-accent w-100 invest-btn" data-plan="standard" data-amount="5000">Invest Now</button>
+                    </div>
+                </div>
+
+                <div class="plan-card animate-fade-in" style="animation-delay: 0.3s;">
+                    <div class="plan-header">
+                        <h3>Growth Plan</h3>
+                        <div class="plan-price">$10,000</div>
+                        <div class="plan-period">Minimum Investment</div>
+                    </div>
+                    <div class="plan-features">
+                        <ul>
+                            <li><i class="fas fa-check"></i> Access to All Strategies</li>
+                            <li><i class="fas fa-check"></i> Monthly Performance Reports</li>
+                            <li><i class="fas fa-check"></i> Premium Investor Dashboard</li>
+                            <li><i class="fas fa-check"></i> Priority Email & Phone Support</li>
+                            <li><i class="fas fa-check"></i> 10-12% Expected Returns</li>
+                            <li><i class="fas fa-check"></i> $10,000 - $15,000 Range</li>
+                        </ul>
+                        <button class="btn btn-primary w-100 invest-btn" data-plan="growth" data-amount="10000">Invest Now</button>
+                    </div>
+                </div>
+
+                <div class="plan-card animate-fade-in" style="animation-delay: 0.4s;">
+                    <div class="plan-header">
+                        <h3>Advanced Plan</h3>
+                        <div class="plan-price">$15,000</div>
+                        <div class="plan-period">Minimum Investment</div>
+                    </div>
+                    <div class="plan-features">
+                        <ul>
+                            <li><i class="fas fa-check"></i> Access to All Strategies</li>
+                            <li><i class="fas fa-check"></i> Bi-weekly Performance Reports</li>
+                            <li><i class="fas fa-check"></i> Premium Investor Dashboard</li>
+                            <li><i class="fas fa-check"></i> Dedicated Account Manager</li>
+                            <li><i class="fas fa-check"></i> 11-13% Expected Returns</li>
+                            <li><i class="fas fa-check"></i> $15,000 - $20,000 Range</li>
+                        </ul>
+                        <button class="btn btn-primary w-100 invest-btn" data-plan="advanced" data-amount="15000">Invest Now</button>
+                    </div>
+                </div>
+
+                <div class="plan-card animate-fade-in" style="animation-delay: 0.5s;">
+                    <div class="plan-header">
+                        <h3>Professional Plan</h3>
+                        <div class="plan-price">$20,000</div>
+                        <div class="plan-period">Minimum Investment</div>
+                    </div>
+                    <div class="plan-features">
+                        <ul>
+                            <li><i class="fas fa-check"></i> Access to All Strategies</li>
+                            <li><i class="fas fa-check"></i> Weekly Performance Reports</li>
+                            <li><i class="fas fa-check"></i> Elite Investor Dashboard</li>
+                            <li><i class="fas fa-check"></i> Dedicated Account Manager</li>
+                            <li><i class="fas fa-check"></i> 12-14% Expected Returns</li>
+                            <li><i class="fas fa-check"></i> $20,000 - $25,000 Range</li>
+                        </ul>
+                        <button class="btn btn-primary w-100 invest-btn" data-plan="professional" data-amount="20000">Invest Now</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Payment Methods Section -->
+    <section class="payment section">
+        <div class="container">
+            <div class="section-title">
+                <h2>Secure Payment Methods</h2>
+                <p>Multiple secure payment options for your convenience</p>
+            </div>
+            <div class="payment-methods">
+                <div class="payment-method stripe animate-fade-in">
+                    <i class="fab fa-cc-stripe"></i>
+                    <h4>Credit/Debit Cards</h4>
+                    <p>Visa, Mastercard, American Express</p>
+                    <small>Instant Processing</small>
+                </div>
+                <div class="payment-method bank animate-fade-in" style="animation-delay: 0.1s;">
+                    <i class="fas fa-university"></i>
+                    <h4>Bank Transfer</h4>
+                    <p>Direct ACH & Wire Transfers</p>
+                    <small>1-2 Business Days</small>
+                </div>
+                <div class="payment-method crypto animate-fade-in" style="animation-delay: 0.2s;">
+                    <i class="fab fa-bitcoin"></i>
+                    <h4>Crypto Payments</h4>
+                    <p>Bitcoin, Ethereum, USDC</p>
+                    <small>24/7 Processing</small>
+                </div>
+                <div class="payment-method gift animate-fade-in" style="animation-delay: 0.3s;">
+                    <i class="fas fa-gift"></i>
+                    <h4>Gift Cards</h4>
+                    <p>Amazon, Apple, Google Play, Visa, Mastercard</p>
+                    <small>Redeemable Instantly</small>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Upload Proof Section -->
+    <section class="upload-proof section">
+        <div class="container">
+            <div class="section-title">
+                <h2>Payment Verification</h2>
+                <p>Upload payment proof for instant verification and faster processing</p>
+            </div>
+            <div class="upload-container animate-fade-in">
+                <div class="upload-area" id="uploadArea">
+                    <i class="fas fa-cloud-upload-alt"></i>
+                    <h4>Upload Payment Proof</h4>
+                    <p>Drag & drop your payment screenshot or receipt here</p>
+                    <small>Supports JPG, PNG, PDF up to 10MB</small>
+                </div>
+                <input type="file" id="fileInput" accept=".jpg,.jpeg,.png,.pdf" style="display: none;">
+                <div class="upload-preview" id="uploadPreview">
+                    <img id="previewImage" src="" alt="Preview">
+                    <p id="fileName"></p>
+                    <button class="btn btn-accent mt-2" id="submitProof">Submit for Verification</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Dashboard Preview -->
+    <section class="dashboard-preview section" id="dashboard">
+        <div class="container">
+            <div class="section-title">
+                <h2>Investor Dashboard</h2>
+                <p>Professional-grade dashboard for monitoring and managing your investments</p>
+            </div>
+            <div class="dashboard-grid">
+                <div class="dashboard-card animate-slide-left">
+                    <h4><i class="fas fa-chart-pie"></i> Portfolio Overview</h4>
+                    <p>Real-time tracking of your investments across all properties and strategies with advanced analytics.</p>
+                </div>
+                <div class="dashboard-card animate-slide-up">
+                    <h4><i class="fas fa-file-invoice-dollar"></i> Performance Reports</h4>
+                    <p>Detailed monthly, quarterly, and annual performance analytics with benchmarking.</p>
+                </div>
+                <div class="dashboard-card animate-slide-up" style="animation-delay: 0.1s;">
+                    <h4><i class="fas fa-money-check-alt"></i> Distribution Tracking</h4>
+                    <p>Monitor all income distributions, reinvestment opportunities, and tax documentation.</p>
+                </div>
+                <div class="dashboard-card animate-slide-right">
+                    <h4><i class="fas fa-shield-alt"></i> Risk Analytics</h4>
+                    <p>Advanced risk assessment, portfolio stress testing, and compliance monitoring tools.</p>
+                </div>
+            </div>
+            
+            <div class="text-center mt-4">
+                <button class="btn btn-accent" id="viewDashboardBtn">
+                    <i class="fas fa-tachometer-alt"></i> View Dashboard Demo
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section class="contact section" id="contact">
+        <div class="container">
+            <div class="section-title">
+                <h2>24/7 Support & Contact</h2>
+                <p>We're here to help you with any questions or concerns</p>
+            </div>
+            <div class="contact-grid" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 2rem;">
+                <div class="contact-method animate-fade-in">
+                    <i class="fas fa-phone-alt"></i>
+                    <h3>Phone Support</h3>
+                    <p><a href="tel:+19295674489">+1 (929) 567-4489</a></p>
+                    <small>Active 24/7 • Immediate Response</small>
+                </div>
+                <div class="contact-method animate-fade-in" style="animation-delay: 0.1s;">
+                    <i class="fab fa-telegram"></i>
+                    <h3>Telegram Chat</h3>
+                    <p><a href="https://t.me/StarLightInvestmentsLLC" target="_blank">@StarLightInvestmentsLLC</a></p>
+                    <small>Instant Messaging • Group Updates</small>
+                </div>
+                <div class="contact-method animate-fade-in" style="animation-delay: 0.2s;">
+                    <i class="fas fa-envelope"></i>
+                    <h3>Email Support</h3>
+                    <p><a href="mailto:starlightinvestmentsmanagement@gmail.com">starlightinvestmentsmanagement@gmail.com</a></p>
+                    <small>Response within 2 hours</small>
+                </div>
+                <div class="contact-method animate-fade-in" style="animation-delay: 0.3s;">
+                    <i class="fas fa-headset"></i>
+                    <h3>Live Chat</h3>
+                    <p>Available on Dashboard</p>
+                    <small>Real-time Support • Business Hours</small>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-column">
+                    <h4>StarLight Investments</h4>
+                    <p>With over 29 years of financial institution experience, we provide premium real estate investment opportunities across North America.</p>
+                    <div class="social-links">
+                        <a href="https://t.me/StarLightInvestmentsLLC" class="social-link" target="_blank" title="Telegram">
+                            <i class="fab fa-telegram"></i>
+                        </a>
+                        <a href="#" class="social-link" title="Twitter">
+                            <i class="fab fa-twitter"></i>
+                        </a>
+                        <a href="#" class="social-link" title="LinkedIn">
+                            <i class="fab fa-linkedin"></i>
+                        </a>
+                        <a href="#" class="social-link" title="Facebook">
+                            <i class="fab fa-facebook"></i>
+                        </a>
+                    </div>
+                </div>
+                <div class="footer-column">
+                    <h4>Quick Links</h4>
+                    <ul class="footer-links">
+                        <li><a href="#home">Home</a></li>
+                        <li><a href="#about">About Us</a></li>
+                        <li><a href="#plans">Investment Plans</a></li>
+                        <li><a href="#dashboard">Dashboard</a></li>
+                        <li><a href="#contact">Contact</a></li>
+                    </ul>
+                </div>
+                <div class="footer-column">
+                    <h4>Legal & Compliance</h4>
+                    <ul class="footer-links">
+                        <li><a href="#" class="legal-link">Privacy Policy</a></li>
+                        <li><a href="#" class="legal-link">Terms of Service</a></li>
+                        <li><a href="#" class="legal-link">Investment Disclaimer</a></li>
+                        <li><a href="#" class="legal-link">AML/KYC Policy</a></li>
+                    </ul>
+                </div>
+                <div class="footer-column">
+                    <h4>Contact Information</h4>
+                    <ul class="footer-links">
+                        <li><i class="fas fa-envelope"></i> <a href="mailto:starlightinvestmentsmanagement@gmail.com">starlightinvestmentsmanagement@gmail.com</a></li>
+                        <li><i class="fab fa-telegram"></i> <a href="https://t.me/StarLightInvestmentsLLC" target="_blank">Telegram Channel</a></li>
+                        <li><i class="fas fa-phone"></i> <a href="tel:+19295674489">+1 (929) 567-4489</a></li>
+                        <li><i class="fas fa-map-marker-alt"></i> North American Offices</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="copyright">
+                <p>&copy; 2023 StarLight Investments LLC. All rights reserved. | Financial investments are subject to risk. Past performance is not indicative of future results.</p>
+                <p class="mt-2">Connect with us on <a href="https://t.me/StarLightInvestmentsLLC">Telegram</a> for the latest updates and opportunities.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Investment Modal -->
+    <div class="modal" id="investmentModal">
+        <div class="modal-content">
+            <button class="close-modal" id="closeModal">&times;</button>
+            <div class="modal-header">
+                <h2>Complete Your Investment</h2>
+            </div>
+            <div class="modal-body">
+                <div id="modalPlanDetails"></div>
+                <form id="investmentForm">
+                    <div class="form-group">
+                        <label for="fullName" class="form-label">Full Name *</label>
+                        <input type="text" id="fullName" class="form-control" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="email" class="form-label">Email Address *</label>
+                        <input type="email" id="email" class="form-control" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="phone" class="form-label">Phone Number *</label>
+                        <input type="tel" id="phone" class="form-control" required value="+1">
+                    </div>
+                    <div class="form-group">
+                        <label for="investmentAmount" class="form-label">Investment Amount ($) *</label>
+                        <input type="number" id="investmentAmount" class="form-control" required min="1000">
+                    </div>
+                    <div class="form-group">
+                        <label for="paymentMethod" class="form-label">Payment Method *</label>
+                        <select id="paymentMethod" class="form-control">
+                            <option value="card">Credit/Debit Card</option>
+                            <option value="bank">Bank Transfer</option>
+                            <option value="crypto">Cryptocurrency</option>
+                            <option value="gift">Gift Card</option>
+                        </select>
+                    </div>
+                    
+                    <!-- Gift Card Details -->
+                    <div id="giftCardDetails" class="form-group d-none">
+                        <label for="giftCardType" class="form-label">Gift Card Type *</label>
+                        <select id="giftCardType" class="form-control">
+                            <option value="">Select Gift Card</option>
+                            <option value="amazon">Amazon Gift Card</option>
+                            <option value="apple">Apple Gift Card</option>
+                            <option value="google">Google Play Gift Card</option>
+                            <option value="visa">Visa Gift Card</option>
+                            <option value="mastercard">Mastercard Gift Card</option>
+                        </select>
+                        <div class="form-group mt-2">
+                            <label for="giftCardCode" class="form-label">Gift Card Code *</label>
+                            <input type="text" id="giftCardCode" class="form-control" placeholder="Enter gift card code">
+                        </div>
+                        <div class="form-group mt-2">
+                            <label for="giftCardPin" class="form-label">Gift Card PIN</label>
+                            <input type="text" id="giftCardPin" class="form-control" placeholder="Enter PIN (if applicable)">
+                        </div>
+                    </div>
+                    
+                    <!-- Payment Proof Upload -->
+                    <div class="form-group">
+                        <label for="paymentProof" class="form-label">Payment Proof (Required) *</label>
+                        <input type="file" id="paymentProof" class="form-control" accept=".jpg,.jpeg,.png,.pdf" required>
+                        <small class="text-muted">Upload screenshot or receipt of payment for verification</small>
+                    </div>
+                    
+                    <div class="form-check">
+                        <input type="checkbox" id="termsAgreement" required>
+                        <label for="termsAgreement">I agree to the Terms of Service and Privacy Policy</label>
+                    </div>
+                    
+                    <div class="form-check">
+                        <input type="checkbox" id="investmentAgreement" required>
+                        <label for="investmentAgreement">I understand that investments are subject to risk</label>
+                    </div>
+                    
+                    <button type="submit" class="btn btn-accent w-100 mt-3">
+                        <i class="fas fa-lock"></i> Submit Investment
+                    </button>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- Auth Modal -->
+    <div class="modal" id="authModal">
+        <div class="modal-content">
+            <button class="close-modal" id="closeAuthModal">&times;</button>
+            <div class="modal-header">
+                <h2>Investor Dashboard</h2>
+            </div>
+            <div class="modal-body">
+                <div class="auth-tabs">
+                    <div class="auth-tab active" data-tab="login">Sign In</div>
+                    <div class="auth-tab" data-tab="register">Create Account</div>
+                </div>
+                
+                <!-- Login Form -->
+                <form id="loginForm" class="auth-form active">
+                    <div class="form-group">
+                        <label for="loginEmail" class="form-label">Email Address *</label>
+                        <input type="email" id="loginEmail" class="form-control" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="loginPassword" class="form-label">Password *</label>
+                        <input type="password" id="loginPassword" class="form-control" required>
+                    </div>
+                    <div class="form-check">
+                        <input type="checkbox" id="rememberMe">
+                        <label for="rememberMe">Remember me</label>
+                    </div>
+                    <button type="submit" class="btn btn-accent w-100 mt-3">
+                        <i class="fas fa-sign-in-alt"></i> Sign In
+                    </button>
+                    <div class="text-center mt-2">
+                        <a href="#" id="forgotPassword">Forgot Password?</a>
+                    </div>
+                </form>
+                
+                <!-- Register Form -->
+                <form id="registerForm" class="auth-form">
+                    <div class="form-group">
+                        <label for="regFullName" class="form-label">Full Name *</label>
+                        <input type="text" id="regFullName" class="form-control" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="regEmail" class="form-label">Email Address *</label>
+                        <input type="email" id="regEmail" class="form-control" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="regPhone" class="form-label">Phone Number *</label>
+                        <input type="tel" id="regPhone" class="form-control" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="regPassword" class="form-label">Password *</label>
+                        <input type="password" id="regPassword" class="form-control" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="regConfirmPassword" class="form-label">Confirm Password *</label>
+                        <input type="password" id="regConfirmPassword" class="form-control" required>
+                    </div>
+                    <div class="form-check">
+                        <input type="checkbox" id="regTerms" required>
+                        <label for="regTerms">I agree to the Terms of Service and Privacy Policy</label>
+                    </div>
+                    <button type="submit" class="btn btn-primary w-100 mt-3">
+                        <i class="fas fa-user-plus"></i> Create Account
+                    </button>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- Dashboard Modal -->
+    <div class="modal" id="dashboardModal">
+        <div class="modal-content">
+            <button class="close-modal" id="closeDashboardModal">&times;</button>
+            <div class="modal-header">
+                <h2>Investor Dashboard</h2>
+            </div>
+            <div class="modal-body">
+                <div class="dashboard-section active" id="dashboardOverview">
+                    <div class="dashboard-header">
+                        <h3>Portfolio Overview</h3>
+                        <button class="btn btn-secondary" id="logoutBtn">
+                            <i class="fas fa-sign-out-alt"></i> Logout
+                        </button>
+                    </div>
+                    
+                    <div class="dashboard-stats">
+                        <div class="dashboard-stat">
+                            <div class="dashboard-stat-value">$0.00</div>
+                            <div class="dashboard-stat-label">Total Investment</div>
+                        </div>
+                        <div class="dashboard-stat">
+                            <div class="dashboard-stat-value">$0.00</div>
+                            <div class="dashboard-stat-label">Current Value</div>
+                        </div>
+                        <div class="dashboard-stat">
+                            <div class="dashboard-stat-value">0.00%</div>
+                            <div class="dashboard-stat-label">Total Return</div>
+                        </div>
+                        <div class="dashboard-stat">
+                            <div class="dashboard-stat-value">0</div>
+                            <div class="dashboard-stat-label">Active Investments</div>
+                        </div>
+                    </div>
+                    
+                    <h4>Recent Transactions</h4>
+                    <table class="dashboard-table">
+                        <thead>
+                            <tr>
+                                <th>Date</th>
+                                <th>Type</th>
+                                <th>Amount</th>
+                                <th>Status</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>No transactions yet</td>
+                                <td>-</td>
+                                <td>-</td>
+                                <td>-</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                    
+                    <div class="text-center mt-3">
+                        <button class="btn btn-accent" id="makeInvestmentBtn">
+                            <i class="fas fa-plus"></i> Make New Investment
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // ===== Global Variables =====
+        let currentPlan = null;
+        let currentPlanAmount = null;
+        let isLoggedIn = false;
+
+        // ===== Toast System =====
+        function showToast(message, type = 'info', duration = 5000) {
+            const toastContainer = document.getElementById('toastContainer');
+            const toast = document.createElement('div');
+            toast.className = `toast ${type}`;
+            toast.innerHTML = `
+                <i class="fas fa-${getToastIcon(type)} toast-icon"></i>
+                <span>${message}</span>
+                <button class="toast-close">&times;</button>
+            `;
+            
+            toastContainer.appendChild(toast);
+            
+            // Close button
+            toast.querySelector('.toast-close').addEventListener('click', () => {
+                toast.remove();
+            });
+            
+            // Auto remove
+            setTimeout(() => {
+                if (toast.parentNode) {
+                    toast.remove();
+                }
+            }, duration);
+        }
+        
+        function getToastIcon(type) {
+            switch(type) {
+                case 'success': return 'check-circle';
+                case 'error': return 'exclamation-circle';
+                case 'warning': return 'exclamation-triangle';
+                default: return 'info-circle';
+            }
+        }
+
+        // ===== Mobile Navigation =====
+        const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+        const mobileNav = document.getElementById('mobileNav');
+        const mobileNavLinks = document.querySelectorAll('.mobile-nav-link');
+        
+        mobileMenuBtn.addEventListener('click', () => {
+            mobileMenuBtn.classList.toggle('active');
+            mobileNav.classList.toggle('active');
+            document.body.style.overflow = mobileNav.classList.contains('active') ? 'hidden' : '';
+        });
+        
+        mobileNavLinks.forEach(link => {
+            link.addEventListener('click', (e) => {
+                e.preventDefault();
+                const targetId = link.getAttribute('href');
+                
+                // Close mobile menu
+                mobileMenuBtn.classList.remove('active');
+                mobileNav.classList.remove('active');
+                document.body.style.overflow = '';
+                
+                // Update active nav links
+                updateActiveNavLink(targetId);
+                
+                // Scroll to section
+                const targetElement = document.querySelector(targetId);
+                if (targetElement) {
+                    const headerHeight = document.getElementById('header').offsetHeight;
+                    const targetPosition = targetElement.offsetTop - headerHeight;
+                    
+                    window.scrollTo({
+                        top: targetPosition,
+                        behavior: 'smooth'
+                    });
+                }
+            });
+        });
+
+        // ===== Header Scroll Effect =====
+        const header = document.getElementById('header');
+        
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 50) {
+                header.classList.add('scrolled');
+            } else {
+                header.classList.remove('scrolled');
+            }
+        });
+
+        // ===== Smooth Scrolling =====
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function(e) {
+                e.preventDefault();
+                
+                const targetId = this.getAttribute('href');
+                if (targetId === '#') return;
+                
+                const targetElement = document.querySelector(targetId);
+                if (targetElement) {
+                    // Close mobile menu if open
+                    mobileMenuBtn.classList.remove('active');
+                    mobileNav.classList.remove('active');
+                    document.body.style.overflow = '';
+                    
+                    // Update active nav links
+                    updateActiveNavLink(targetId);
+                    
+                    // Scroll to element
+                    const headerHeight = header.offsetHeight;
+                    const targetPosition = targetElement.offsetTop - headerHeight;
+                    
+                    window.scrollTo({
+                        top: targetPosition,
+                        behavior: 'smooth'
+                    });
+                }
+            });
+        });
+
+        // ===== Update Active Nav Link =====
+        function updateActiveNavLink(targetId) {
+            // Update desktop nav links
+            document.querySelectorAll('.nav-link').forEach(link => {
+                link.classList.remove('active');
+                if (link.getAttribute('href') === targetId) {
+                    link.classList.add('active');
+                }
+            });
+            
+            // Update mobile nav links
+            document.querySelectorAll('.mobile-nav-link').forEach(link => {
+                link.classList.remove('active');
+                if (link.getAttribute('href') === targetId) {
+                    link.classList.add('active');
+                }
+            });
+        }
+
+        // ===== Investment Modal =====
+        const investButtons = document.querySelectorAll('.invest-btn');
+        const investNowBtn = document.getElementById('investNowBtn');
+        const mobileInvestBtn = document.getElementById('mobileInvestBtn');
+        const investmentModal = document.getElementById('investmentModal');
+        const closeModal = document.getElementById('closeModal');
+        const modalPlanDetails = document.getElementById('modalPlanDetails');
+        const investmentForm = document.getElementById('investmentForm');
+        const paymentMethodSelect = document.getElementById('paymentMethod');
+        const giftCardDetails = document.getElementById('giftCardDetails');
+        
+        const planDetails = {
+            'starter': {
+                name: 'Starter Plan',
+                min: 1000,
+                max: 2000,
+                returns: '8-10%',
+                features: ['Core Properties Access', 'Quarterly Reports', 'Basic Dashboard', 'Email Support']
+            },
+            'basic': {
+                name: 'Basic Plan',
+                min: 2000,
+                max: 5000,
+                returns: '8-10%',
+                features: ['Core Properties Access', 'Quarterly Reports', 'Enhanced Dashboard', 'Email & Chat Support']
+            },
+            'standard': {
+                name: 'Standard Plan',
+                min: 5000,
+                max: 10000,
+                returns: '9-11%',
+                features: ['Core & Core Plus Access', 'Monthly Reports', 'Advanced Dashboard', 'Priority Email Support']
+            },
+            'growth': {
+                name: 'Growth Plan',
+                min: 10000,
+                max: 15000,
+                returns: '10-12%',
+                features: ['All Strategies Access', 'Monthly Reports', 'Premium Dashboard', 'Priority Email & Phone Support']
+            },
+            'advanced': {
+                name: 'Advanced Plan',
+                min: 15000,
+                max: 20000,
+                returns: '11-13%',
+                features: ['All Strategies Access', 'Bi-weekly Reports', 'Premium Dashboard', 'Dedicated Account Manager']
+            },
+            'professional': {
+                name: 'Professional Plan',
+                min: 20000,
+                max: 25000,
+                returns: '12-14%',
+                features: ['All Strategies Access', 'Weekly Reports', 'Elite Dashboard', 'Dedicated Account Manager']
+            }
+        };
+        
+        function openInvestmentModal(planType, amount) {
+            currentPlan = planType;
+            currentPlanAmount = amount;
+            const plan = planDetails[planType];
+            
+            modalPlanDetails.innerHTML = `
+                <div class="plan-summary mb-3">
+                    <h3>${plan.name}</h3>
+                    <p><strong>Investment Range:</strong> $${plan.min.toLocaleString()} - $${plan.max.toLocaleString()}</p>
+                    <p><strong>Expected Returns:</strong> ${plan.returns}</p>
+                    <div class="plan-features-summary">
+                        <strong>Key Features:</strong>
+                        <ul class="mt-1">
+                            ${plan.features.map(feature => `<li>• ${feature}</li>`).join('')}
+                        </ul>
+                    </div>
+                </div>
+                <hr class="mb-3">
+            `;
+            
+            document.getElementById('investmentAmount').value = amount;
+            document.getElementById('investmentAmount').min = plan.min;
+            document.getElementById('investmentAmount').max = plan.max;
+            
+            // Reset form
+            investmentForm.reset();
+            giftCardDetails.classList.add('d-none');
+            
+            // Show modal
+            investmentModal.style.display = 'flex';
+            document.body.style.overflow = 'hidden';
+        }
+        
+        investButtons.forEach(button => {
+            button.addEventListener('click', () => {
+                openInvestmentModal(button.dataset.plan, button.dataset.amount);
+            });
+        });
+        
+        investNowBtn.addEventListener('click', () => {
+            openInvestmentModal('starter', 1000);
+        });
+        
+        mobileInvestBtn.addEventListener('click', () => {
+            openInvestmentModal('starter', 1000);
+            // Close mobile menu
+            mobileMenuBtn.classList.remove('active');
+            mobileNav.classList.remove('active');
+            document.body.style.overflow = '';
+        });
+        
+        closeModal.addEventListener('click', () => {
+            investmentModal.style.display = 'none';
+            document.body.style.overflow = '';
+        });
+        
+        window.addEventListener('click', (e) => {
+            if (e.target === investmentModal) {
+                investmentModal.style.display = 'none';
+                document.body.style.overflow = '';
+            }
+        });
+        
+        // ===== Payment Method Toggle =====
+        paymentMethodSelect.addEventListener('change', function() {
+            if (this.value === 'gift') {
+                giftCardDetails.classList.remove('d-none');
+            } else {
+                giftCardDetails.classList.add('d-none');
+            }
+        });
+        
+        // ===== Form Validation =====
+        function validateForm() {
+            const fullName = document.getElementById('fullName').value.trim();
+            const email = document.getElementById('email').value.trim();
+            const phone = document.getElementById('phone').value.trim();
+            const amount = document.getElementById('investmentAmount').value;
+            const paymentMethod = document.getElementById('paymentMethod').value;
+            const paymentProof = document.getElementById('paymentProof').files[0];
+            const termsAgreement = document.getElementById('termsAgreement').checked;
+            const investmentAgreement = document.getElementById('investmentAgreement').checked;
+            
+            // Basic validation
+            if (!fullName) {
+                showToast('Please enter your full name', 'error');
+                return false;
+            }
+            
+            if (!email || !isValidEmail(email)) {
+                showToast('Please enter a valid email address', 'error');
+                return false;
+            }
+            
+            if (!phone || phone.length < 10) {
+                showToast('Please enter a valid phone number', 'error');
+                return false;
+            }
+            
+            const plan = planDetails[currentPlan];
+            if (!amount || amount < plan.min || amount > plan.max) {
+                showToast(`Investment amount must be between $${plan.min.toLocaleString()} and $${plan.max.toLocaleString()}`, 'error');
+                return false;
+            }
+            
+            if (!paymentMethod) {
+                showToast('Please select a payment method', 'error');
+                return false;
+            }
+            
+            if (paymentMethod === 'gift') {
+                const giftCardType = document.getElementById('giftCardType').value;
+                const giftCardCode = document.getElementById('giftCardCode').value.trim();
+                
+                if (!giftCardType) {
+                    showToast('Please select gift card type', 'error');
+                    return false;
+                }
+                
+                if (!giftCardCode) {
+                    showToast('Please enter gift card code', 'error');
+                    return false;
+                }
+            }
+            
+            if (!paymentProof) {
+                showToast('Please upload payment proof', 'error');
+                return false;
+            }
+            
+            // Validate file type
+            const validTypes = ['image/jpeg', 'image/jpg', 'image/png', 'application/pdf'];
+            if (!validTypes.includes(paymentProof.type)) {
+                showToast('Please upload JPG, PNG, or PDF files only', 'error');
+                return false;
+            }
+            
+            // Validate file size (10MB)
+            if (paymentProof.size > 10 * 1024 * 1024) {
+                showToast('File size must be less than 10MB', 'error');
+                return false;
+            }
+            
+            if (!termsAgreement) {
+                showToast('Please agree to the Terms of Service', 'error');
+                return false;
+            }
+            
+            if (!investmentAgreement) {
+                showToast('Please acknowledge the investment risks', 'error');
+                return false;
+            }
+            
+            return true;
+        }
+        
+        function isValidEmail(email) {
+            const re = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+            return re.test(email);
+        }
+        
+        // ===== Form Submission =====
+        investmentForm.addEventListener('submit', async (e) => {
+            e.preventDefault();
+            
+            if (!validateForm()) {
+                return;
+            }
+            
+            // Show loading state
+            const submitBtn = investmentForm.querySelector('button[type="submit"]');
+            const originalText = submitBtn.innerHTML;
+            submitBtn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Processing...';
+            submitBtn.disabled = true;
+            
+            try {
+                // Simulate API call
+                await new Promise(resolve => setTimeout(resolve, 2000));
+                
+                // Success
+                showToast('Investment submitted successfully! Our team will contact you within 24 hours.', 'success');
+                
+                // Reset form
+                investmentForm.reset();
+                giftCardDetails.classList.add('d-none');
+                
+                // Close modal after delay
+                setTimeout(() => {
+                    investmentModal.style.display = 'none';
+                    document.body.style.overflow = '';
+                }, 2000);
+                
+            } catch (error) {
+                showToast('An error occurred. Please try again.', 'error');
+            } finally {
+                // Reset button state
+                submitBtn.innerHTML = originalText;
+                submitBtn.disabled = false;
+            }
+        });
+        
+        // ===== Auth Modal =====
+        const mobileLoginBtn = document.getElementById('mobileLoginBtn');
+        const authModal = document.getElementById('authModal');
+        const closeAuthModal = document.getElementById('closeAuthModal');
+        const authTabs = document.querySelectorAll('.auth-tab');
+        const authForms = document.querySelectorAll('.auth-form');
+        const loginForm = document.getElementById('loginForm');
+        const registerForm = document.getElementById('registerForm');
+        const viewDashboardBtn = document.getElementById('viewDashboardBtn');
+        const dashboardModal = document.getElementById('dashboardModal');
+        const closeDashboardModal = document.getElementById('closeDashboardModal');
+        const logoutBtn = document.getElementById('logoutBtn');
+        const makeInvestmentBtn = document.getElementById('makeInvestmentBtn');
+        
+        function openAuthModal() {
+            authModal.style.display = 'flex';
+            document.body.style.overflow = 'hidden';
+        }
+        
+        function openDashboardModal() {
+            dashboardModal.style.display = 'flex';
+            document.body.style.overflow = 'hidden';
+        }
+        
+        // Open auth modal when clicking login/signup
+        document.querySelectorAll('.nav-link[href="#dashboard"], .mobile-nav-link[href="#dashboard"]').forEach(link => {
+            link.addEventListener('click', (e) => {
+                e.preventDefault();
+                if (isLoggedIn) {
+                    openDashboardModal();
+                } else {
+                    openAuthModal();
+                }
+            });
+        });
+        
+        mobileLoginBtn.addEventListener('click', openAuthModal);
+        viewDashboardBtn.addEventListener('click', openDashboardModal);
+        
+        closeAuthModal.addEventListener('click', () => {
+            authModal.style.display = 'none';
+            document.body.style.overflow = '';
+        });
+        
+        closeDashboardModal.addEventListener('click', () => {
+            dashboardModal.style.display = 'none';
+            document.body.style.overflow = '';
+        });
+        
+        window.addEventListener('click', (e) => {
+            if (e.target === authModal) {
+                authModal.style.display = 'none';
+                document.body.style.overflow = '';
+            }
+            if (e.target === dashboardModal) {
+                dashboardModal.style.display = 'none';
+                document.body.style.overflow = '';
+            }
+        });
+        
+        // Auth tabs
+        authTabs.forEach(tab => {
+            tab.addEventListener('click', () => {
+                const tabName = tab.dataset.tab;
+                
+                // Update active tab
+                authTabs.forEach(t => t.classList.remove('active'));
+                tab.classList.add('active');
+                
+                // Show/hide forms
+                authForms.forEach(form => {
+                    form.classList.remove('active');
+                    if (form.id === `${tabName}Form`) {
+                        form.classList.add('active');
+                    }
+                });
+            });
+        });
+        
+        // Login form submission
+        loginForm.addEventListener('submit', async (e) => {
+            e.preventDefault();
+            
+            const email = document.getElementById('loginEmail').value.trim();
+            const password = document.getElementById('loginPassword').value.trim();
+            
+            if (!email || !password) {
+                showToast('Please enter email and password', 'error');
+                return;
+            }
+            
+            // Simulate login
+            showToast('Signing in...', 'info');
+            
+            setTimeout(() => {
+                isLoggedIn = true;
+                localStorage.setItem('starlight_logged_in', 'true');
+                showToast('Successfully signed in!', 'success');
+                authModal.style.display = 'none';
+                document.body.style.overflow = '';
+                openDashboardModal();
+            }, 1500);
+        });
+        
+        // Register form submission
+        registerForm.addEventListener('submit', async (e) => {
+            e.preventDefault();
+            
+            const fullName = document.getElementById('regFullName').value.trim();
+            const email = document.getElementById('regEmail').value.trim();
+            const phone = document.getElementById('regPhone').value.trim();
+            const password = document.getElementById('regPassword').value;
+            const confirmPassword = document.getElementById('regConfirmPassword').value;
+            const terms = document.getElementById('regTerms').checked;
+            
+            if (!fullName || !email || !phone || !password || !confirmPassword) {
+                showToast('Please fill all required fields', 'error');
+                return;
+            }
+            
+            if (password !== confirmPassword) {
+                showToast('Passwords do not match', 'error');
+                return;
+            }
+            
+            if (!terms) {
+                showToast('Please agree to the terms', 'error');
+                return;
+            }
+            
+            // Simulate registration
+            showToast('Creating account...', 'info');
+            
+            setTimeout(() => {
+                isLoggedIn = true;
+                localStorage.setItem('starlight_logged_in', 'true');
+                showToast('Account created successfully!', 'success');
+                authModal.style.display = 'none';
+                document.body.style.overflow = '';
+                openDashboardModal();
+            }, 1500);
+        });
+        
+        // Logout
+        logoutBtn.addEventListener('click', () => {
+            isLoggedIn = false;
+            localStorage.removeItem('starlight_logged_in');
+            showToast('Successfully logged out', 'success');
+            dashboardModal.style.display = 'none';
+            document.body.style.overflow = '';
+        });
+        
+        // Make investment from dashboard
+        makeInvestmentBtn.addEventListener('click', () => {
+            dashboardModal.style.display = 'none';
+            openInvestmentModal('starter', 1000);
+        });
+        
+        // ===== File Upload =====
+        const uploadArea = document.getElementById('uploadArea');
+        const fileInput = document.getElementById('fileInput');
+        const uploadPreview = document.getElementById('uploadPreview');
+        const previewImage = document.getElementById('previewImage');
+        const fileName = document.getElementById('fileName');
+        const submitProof = document.getElementById('submitProof');
+        
+        uploadArea.addEventListener('click', () => {
+            fileInput.click();
+        });
+        
+        uploadArea.addEventListener('dragover', (e) => {
+            e.preventDefault();
+            uploadArea.style.borderColor = 'var(--accent-green)';
+            uploadArea.style.background = 'rgba(76, 175, 80, 0.05)';
+        });
+        
+        uploadArea.addEventListener('dragleave', () => {
+            uploadArea.style.borderColor = '';
+            uploadArea.style.background = '';
+        });
+        
+        uploadArea.addEventListener('drop', (e) => {
+            e.preventDefault();
+            uploadArea.style.borderColor = '';
+            uploadArea.style.background = '';
+            
+            const files = e.dataTransfer.files;
+            if (files.length > 0) {
+                handleFile(files[0]);
+            }
+        });
+        
+        fileInput.addEventListener('change', (e) => {
+            if (e.target.files.length > 0) {
+                handleFile(e.target.files[0]);
+            }
+        });
+        
+        function handleFile(file) {
+            // Validate file type
+            const validTypes = ['image/jpeg', 'image/jpg', 'image/png', 'application/pdf'];
+            if (!validTypes.includes(file.type)) {
+                showToast('Please upload JPG, PNG, or PDF files only', 'error');
+                return;
+            }
+            
+            // Validate file size (10MB)
+            if (file.size > 10 * 1024 * 1024) {
+                showToast('File size must be less than 10MB', 'error');
+                return;
+            }
+            
+            // Show preview
+            if (file.type.startsWith('image/')) {
+                const reader = new FileReader();
+                reader.onload = (e) => {
+                    previewImage.src = e.target.result;
+                    previewImage.style.display = 'block';
+                };
+                reader.readAsDataURL(file);
+            } else {
+                previewImage.style.display = 'none';
+            }
+            
+            fileName.textContent = file.name;
+            uploadPreview.style.display = 'block';
+        }
+        
+        submitProof.addEventListener('click', () => {
+            if (!fileInput.files[0]) {
+                showToast('Please select a file first', 'error');
+                return;
+            }
+            
+            showToast('Uploading payment proof...', 'info');
+            
+            setTimeout(() => {
+                showToast('Payment proof uploaded successfully! Verification in progress.', 'success');
+                uploadPreview.style.display = 'none';
+                fileInput.value = '';
+            }, 2000);
+        });
+        
+        // ===== Initialize on Load =====
+        document.addEventListener('DOMContentLoaded', () => {
+            // Update active nav link based on scroll position
+            window.addEventListener('scroll', () => {
+                const sections = document.querySelectorAll('section[id]');
+                const scrollPos = window.scrollY + 100;
+                
+                sections.forEach(section => {
+                    const sectionTop = section.offsetTop;
+                    const sectionHeight = section.offsetHeight;
+                    const sectionId = section.getAttribute('id');
+                    
+                    if (scrollPos >= sectionTop && scrollPos < sectionTop + sectionHeight) {
+                        updateActiveNavLink(`#${sectionId}`);
+                    }
+                });
+            });
+            
+            // Check if user is already logged in
+            const savedLogin = localStorage.getItem('starlight_logged_in');
+            if (savedLogin === 'true') {
+                isLoggedIn = true;
+            }
+            
+            // Show welcome toast
+            setTimeout(() => {
+                showToast('Welcome to StarLight Investments! Start your investment journey today.', 'info', 8000);
+            }, 1000);
+            
+            // Initialize contact links
+            document.querySelectorAll('a[href^="tel:"], a[href^="mailto:"], a[href^="https://"]').forEach(link => {
+                link.addEventListener('click', (e) => {
+                    if (link.getAttribute('href').startsWith('https://')) {
+                        // Open external links in new tab
+                        e.preventDefault();
+                        window.open(link.getAttribute('href'), '_blank');
+                    }
+                });
+            });
+        });
+    </script>
+</body>
+</html>
